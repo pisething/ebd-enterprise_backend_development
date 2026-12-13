@@ -1,0 +1,55 @@
+# Enterprise Backend Development — shared across all weeks and projects
+
+# Maven / Java build outputs (at any depth)
+**/target/
+**/bin/
+**/out/
+**/build/
+*.class
+*.log
+
+# Eclipse / Spring Tool Suite
+**/.settings/
+**/.classpath
+**/.project
+**/.factorypath
+**/.springBeans
+**/.recommenders/
+
+# IntelliJ IDEA
+**/.idea/
+*.iml
+*.ipr
+*.iws
+
+# Visual Studio Code (keep team-shared settings if deliberately committed)
+**/.vscode/
+
+# Operating system metadata
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+Desktop.ini
+
+# Temporary / backup files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+
+# Local environment and secrets (keep documented examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+
+# Test / coverage output
+**/coverage/
+**/.gradle/
+
+# Keep Maven wrapper artifacts, application sources, migrations,
+# Dockerfiles, and sample configuration under version control.
