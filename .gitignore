@@ -53,3 +53,5 @@ Desktop.ini
 
 # Keep Maven wrapper artifacts, application sources, migrations,
 # Dockerfiles, and sample configuration under version control.
+# Spring Cloud Config Server
+config-cache/
