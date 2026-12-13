@@ -1,0 +1,48 @@
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5436}/${DB_NAME:platform_property}
+    username: ${DB_USERNAME:restaurant-ktv-platform}
+    password: ${DB_PASSWORD}
+  liquibase:
+    enabled: true
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5436}/${DB_NAME:platform_property}
+    user: ${DB_USERNAME:restaurant-ktv-platform}
+    password: ${DB_PASSWORD}
+    change-log: classpath:db/changelog/db.changelog-master.yml
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:9292/realms/restaurant-ktv-platform}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:9292/realms/restaurant-ktv-platform/protocol/openid-connect/certs}
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8600}
+      discovery:
+        enabled: true
+        register: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+server:
+  port: ${SERVER_PORT:8068}
+logging:
+  level:
+    com.pisethjavaschool.property: INFO
+platform.clients.property-owner.provisioning.enabled: false
+platform.clients.access-control.provisioning.enabled: false
+platform:
+  clients:
+    property-owner:
+      base-url: ${PROPERTY_OWNER_SERVICE_URL:http://localhost:8069}
+    access-control:
+      base-url: ${ACCESS_CONTROL_SERVICE_URL:http://localhost:8097}
