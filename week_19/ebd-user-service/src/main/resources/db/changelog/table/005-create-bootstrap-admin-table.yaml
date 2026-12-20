@@ -1,0 +1,58 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-bootstrap-admin-table
+      author: pisethjavaschool
+      changes:
+        - createTable:
+            tableName: bootstrap_admin
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: bootstrap_key
+                  type: varchar(40)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: platform_user_id
+                  type: uuid
+                  constraints:
+                    unique: true
+              - column:
+                  name: status
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: bootstrap_admin
+            baseColumnNames: platform_user_id
+            referencedTableName: user_account
+            referencedColumnNames: id
+            constraintName: fk_bootstrap_admin_user
+        - sql:
+            sql: >
+              ALTER TABLE bootstrap_admin ADD CONSTRAINT ck_bootstrap_admin_state
+              CHECK (bootstrap_key = 'SYSTEM_ADMIN' AND
+                ((status = 'NEW' AND platform_user_id IS NULL) OR
+                 (status IN ('PENDING_ROLE', 'COMPLETED') AND platform_user_id IS NOT NULL)))
+        - insert:
+            tableName: bootstrap_admin
+            columns:
+              - column:
+                  name: bootstrap_key
+                  value: SYSTEM_ADMIN
+              - column:
+                  name: status
+                  value: NEW

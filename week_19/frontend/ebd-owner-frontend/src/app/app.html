@@ -1,0 +1,7 @@
+@if (session.current(); as login) {
+  <ebd-owner-portal [user]="login.user" (logout)="logout()" />
+} @else if (registering()) {
+  <ebd-registration (completed)="registrationCompleted()" (cancelled)="registering.set(false)" />
+} @else {
+  <ebd-login [registered]="registered()" (register)="registering.set(true)" />
+}

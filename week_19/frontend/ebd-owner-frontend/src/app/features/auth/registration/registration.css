@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+.back-link {
+  padding-left: 0;
+  margin-bottom: 19px;
+}
+.registration-heading {
+  margin-bottom: 28px;
+}
+.registration-heading h1 {
+  font-size: 33px;
+}
+.registration-heading p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+@media (max-width: 550px) {
+  .registration-heading h1 {
+    font-size: 28px;
+  }
+}

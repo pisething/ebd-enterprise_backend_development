@@ -1,0 +1,34 @@
+<ebd-auth-layout
+  heading="Your next great venue starts here."
+  description="Manage your business, from owner verification to your restaurant and KTV locations."
+>
+  <div class="login-heading">
+    <span class="tile-icon"><i class="ph ph-user-circle" aria-hidden="true"></i></span>
+    <h1>Welcome back</h1>
+    <p>Use your owner account to access your business workspace.</p>
+  </div>
+  @if (registered()) {
+    <p class="notice" role="status">
+      <i class="ph ph-check-circle" aria-hidden="true"></i>Registration accepted. Sign in once
+      account provisioning completes.
+    </p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">
+      <i class="ph ph-warning-circle" aria-hidden="true"></i>{{ error() }}
+    </p>
+  }
+  <ebd-form
+    class="login-form"
+    [fields]="fields"
+    [busy]="busy()"
+    caption="Sign in"
+    (saved)="login($event)"
+  />
+  <div class="create-account">
+    <p>New to Venue?</p>
+    <button type="button" class="secondary" (click)="register.emit()">
+      Create owner account <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</ebd-auth-layout>

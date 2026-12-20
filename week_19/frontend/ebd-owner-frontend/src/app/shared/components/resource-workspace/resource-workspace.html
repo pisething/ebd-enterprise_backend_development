@@ -1,0 +1,124 @@
+<section class="workspace">
+  <div class="page-heading">
+    <div>
+      <h1>{{ resource().title }}</h1>
+      <p class="muted">
+        {{
+          resource().readOnly
+            ? 'Browse and inspect records.'
+            : 'Manage your records and their status.'
+        }}
+      </p>
+    </div>
+    <div class="heading-actions">
+      <button class="secondary" (click)="load()" [disabled]="busy()">
+        <i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Refresh
+      </button>
+      @if (resource().fields && !resource().readOnly) {
+        <button [disabled]="busy()" (click)="create()">
+          <i class="ph ph-plus" aria-hidden="true"></i> New record
+        </button>
+      }
+    </div>
+  </div>
+  @if (error()) {
+    <p class="error" role="alert">
+      <i class="ph ph-warning-circle" aria-hidden="true"></i>{{ error() }}
+    </p>
+  }
+  @if (notice()) {
+    <p class="notice" role="status">
+      <i class="ph ph-check-circle" aria-hidden="true"></i>{{ notice() }}
+    </p>
+  }
+  <section class="panel listing">
+    <div class="list-heading">
+      <h2>
+        Records <span class="record-count">{{ rows().length }}</span>
+      </h2>
+      @if (busy()) {
+        <span class="loading" role="status">Loading…</span>
+      }
+    </div>
+    @if (resource().paged) {
+      <div class="filters">
+        <div class="search-wrap">
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <input
+            class="search"
+            placeholder="Search records…"
+            aria-label="Search records"
+            [(ngModel)]="keyword"
+            (keyup.enter)="search()"
+            [disabled]="busy()"
+          />
+        </div>
+        @if (resource().statuses) {
+          <select aria-label="Status" [(ngModel)]="status" (change)="search()" [disabled]="busy()">
+            <option value="">All statuses</option>
+            @for (item of resource().statuses; track item) {
+              <option [value]="item">{{ item.replaceAll('_', ' ') }}</option>
+            }
+          </select>
+        }
+        <button class="secondary" (click)="search()" [disabled]="busy()">Search</button>
+      </div>
+    }
+    <ebd-record-table
+      [columns]="resource().columns"
+      [rows]="rows()"
+      [busy]="busy()"
+      (viewed)="open($event)"
+    />
+    @if (resource().paged) {
+      <div class="pagination">
+        <span class="muted"
+          >Page <strong>{{ page() + 1 }}</strong> of {{ total() || 1 }}</span
+        >
+        <div class="page-buttons">
+          <button class="secondary" [disabled]="page() === 0 || busy()" (click)="move(-1)">
+            <i class="ph ph-caret-left" aria-hidden="true"></i> Previous
+          </button>
+          <button class="secondary" [disabled]="page() + 1 >= total() || busy()" (click)="move(1)">
+            Next <i class="ph ph-caret-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    }
+  </section>
+</section>
+@if (creating() || editing()) {
+  <section class="panel editor" #editorPanel tabindex="-1">
+    <div class="panel-heading">
+      <h2>{{ creating() ? 'Create record' : 'Edit record' }}</h2>
+      <button
+        class="secondary icon-button"
+        aria-label="Cancel editing"
+        [disabled]="busy()"
+        (click)="cancelEdit()"
+      >
+        <i class="ph ph-x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <ebd-form
+      [fields]="resource().fields || []"
+      [initial]="selected() || {}"
+      [busy]="busy()"
+      (saved)="save($event)"
+    />
+    <div class="actions">
+      <button class="secondary" [disabled]="busy()" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </section>
+} @else if (selected(); as row) {
+  <ebd-record-details
+    #detailPanel
+    tabindex="-1"
+    [row]="row"
+    [resource]="resource()"
+    [busy]="busy()"
+    (edited)="startEdit()"
+    (closed)="close()"
+    (actionRequested)="act($event.action, $event.reason)"
+  />
+}

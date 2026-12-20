@@ -1,0 +1,60 @@
+<ebd-shell
+  title="Owner portal"
+  [user]="user()"
+  [tabs]="tabs"
+  [active]="tab()"
+  (navigate)="tab.set($event)"
+  (logout)="logout.emit()"
+>
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (owner(); as currentOwner) {
+    @switch (tab()) {
+      @case ('Overview') {
+        <ebd-owner-overview
+          [owner]="currentOwner"
+          [verified]="verified()"
+          [busy]="busy()"
+          (profileRequested)="tab.set('Owner profile')"
+          (documentsRequested)="tab.set('Documents')"
+          (propertiesRequested)="tab.set('Properties')"
+          (refreshRequested)="load()"
+        />
+      }
+      @case ('Owner profile') {
+        <ebd-owner-profile
+          [owner]="currentOwner"
+          [editable]="editable()"
+          [busy]="busy()"
+          (saved)="update($event)"
+          (submitted)="submit()"
+        />
+      }
+      @case ('Documents') {
+        <p class="notice">
+          Document references only. File upload and preview require a Media Service.
+        </p>
+        <ebd-workspace [resource]="documents()" />
+      }
+      @case ('Verification history') {
+        <ebd-workspace [resource]="history()" />
+      }
+      @case ('Properties') {
+        @if (!verified()) {
+          <p class="notice">A verified, active owner is required to create properties.</p>
+        }
+        <ebd-workspace [resource]="properties()" />
+      }
+    }
+  } @else {
+    <section class="panel">
+      <span class="tile-icon"><i class="ph ph-hourglass" aria-hidden="true"></i></span>
+      <h1>Owner provisioning</h1>
+      <p>Your owner profile may still be provisioning.</p>
+      <button class="retry" [disabled]="busy()" (click)="load()">
+        {{ busy() ? 'Loading…' : 'Retry loading profile' }}
+      </button>
+    </section>
+  }
+</ebd-shell>

@@ -1,0 +1,56 @@
+<div class="profile-heading">
+  <div>
+    <h1>Owner profile</h1>
+    <p class="muted">Manage your business information and verification.</p>
+  </div>
+  <ebd-status [value]="owner()['verificationStatus']" />
+</div>
+<section class="panel">
+  <div class="panel-heading">
+    <div class="profile-title">
+      <span class="tile-icon"><i class="ph ph-identification-card" aria-hidden="true"></i></span>
+      <div>
+        <h2>Business information</h2>
+        <p>
+          {{
+            editable()
+              ? 'Keep your information accurate before submitting.'
+              : 'Your registered business information.'
+          }}
+        </p>
+      </div>
+    </div>
+  </div>
+  @if (editable()) {
+    <ebd-form [fields]="fields" [initial]="owner()" [busy]="busy()" (saved)="saved.emit($event)" />
+  } @else {
+    <dl>
+      @for (field of fields; track field.key) {
+        <div>
+          <dt>{{ field.label }}</dt>
+          <dd>{{ text(owner()[field.key]) }}</dd>
+        </div>
+      }
+    </dl>
+  }
+</section>
+<section class="panel submit-panel">
+  <div class="profile-title">
+    <span class="tile-icon"><i class="ph ph-shield-check" aria-hidden="true"></i></span>
+    <div>
+      <h2>{{ editable() ? 'Submit for verification' : 'Verification status' }}</h2>
+      <p class="muted">
+        {{
+          editable()
+            ? 'Save your business information and add supporting documents before submitting.'
+            : 'Profile editing is unavailable in this status.'
+        }}
+      </p>
+    </div>
+  </div>
+  @if (editable()) {
+    <button (click)="submitted.emit()" [disabled]="busy()">
+      Submit for verification <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </button>
+  }
+</section>

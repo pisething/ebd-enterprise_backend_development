@@ -1,0 +1,22 @@
+<ebd-auth-layout
+  heading="Confidence in every business decision."
+  description="One workspace for owner verification, property review and platform access."
+>
+  <div class="login-heading">
+    <span class="tile-icon"><i class="ph ph-shield-check" aria-hidden="true"></i></span>
+    <h1>Platform sign in</h1>
+    <p>Sign in with your authorized platform account.</p>
+  </div>
+  @if (error()) {
+    <p class="error" role="alert">
+      <i class="ph ph-warning-circle" aria-hidden="true"></i>{{ error() }}
+    </p>
+  }
+  <ebd-form
+    class="login-form"
+    [fields]="fields"
+    [busy]="busy()"
+    caption="Sign in"
+    (saved)="login($event)"
+  />
+</ebd-auth-layout>

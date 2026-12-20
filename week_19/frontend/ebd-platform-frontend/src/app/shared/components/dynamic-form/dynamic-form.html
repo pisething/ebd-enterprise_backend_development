@@ -1,0 +1,94 @@
+<form #form="ngForm" (ngSubmit)="submit(form)">
+  <div class="fields">
+    @for (field of fields(); track field.key) {
+      <div class="field">
+        <label [for]="field.key">
+          <span
+            >{{ field.label }}
+            @if (field.required) {
+              <span class="required" aria-hidden="true">*</span>
+            }
+          </span>
+        </label>
+        @if (field.options) {
+          <select
+            [id]="field.key"
+            [name]="field.key"
+            [ngModel]="values()[field.key]"
+            (ngModelChange)="change(field.key, $event)"
+            [required]="!!field.required"
+          >
+            <option value="">Select…</option>
+            @for (option of field.options; track option) {
+              <option [value]="option">{{ option.replaceAll('_', ' ') }}</option>
+            }
+          </select>
+        } @else {
+          <div class="input-wrap" [class.has-icon]="field.type === 'password'">
+            <input
+              [id]="field.key"
+              [name]="field.key"
+              [type]="
+                field.type === 'password' && visiblePassword() === field.key
+                  ? 'text'
+                  : field.type === 'uuid-list'
+                    ? 'text'
+                    : field.type || 'text'
+              "
+              [ngModel]="values()[field.key]"
+              (ngModelChange)="change(field.key, $event)"
+              [required]="!!field.required"
+              [maxlength]="field.max || 3000"
+              [pattern]="field.pattern || '.*'"
+              [step]="field.type === 'number' ? 'any' : null"
+              #control="ngModel"
+              [attr.autocomplete]="
+                field.type === 'password'
+                  ? caption() === 'Sign in'
+                    ? 'current-password'
+                    : 'new-password'
+                  : field.key === 'username'
+                    ? 'username'
+                    : null
+              "
+              [attr.aria-invalid]="control.invalid && control.touched ? 'true' : null"
+              [class.invalid]="control.invalid && control.touched"
+            />
+            @if (field.type === 'password') {
+              <button
+                type="button"
+                class="password-toggle"
+                [attr.aria-label]="
+                  visiblePassword() === field.key ? 'Hide password' : 'Show password'
+                "
+                [attr.aria-pressed]="visiblePassword() === field.key"
+                (click)="togglePassword(field.key)"
+              >
+                <i
+                  [class]="visiblePassword() === field.key ? 'ph ph-eye-slash' : 'ph ph-eye'"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            }
+            @if (control.invalid && control.touched) {
+              <small class="field-error">{{
+                control.errors?.['required']
+                  ? 'This field is required.'
+                  : 'Please check the value and format.'
+              }}</small>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+  <button class="submit-button" type="submit" [disabled]="form.invalid || busy()">
+    @if (busy()) {
+      <span class="spinner" aria-hidden="true"></span>
+    }
+    {{ busy() ? 'Working…' : caption() }}
+    @if (!busy() && caption() === 'Sign in') {
+      <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    }
+  </button>
+</form>

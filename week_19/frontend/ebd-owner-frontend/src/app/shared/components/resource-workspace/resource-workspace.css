@@ -1,0 +1,112 @@
+:host {
+  display: block;
+}
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+.page-heading p {
+  margin-top: 5px;
+}
+.heading-actions,
+.page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.listing {
+  padding: 22px;
+}
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.list-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.record-count {
+  display: inline-flex;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 3px 8px;
+  letter-spacing: 0;
+}
+.loading {
+  color: var(--muted);
+  font-size: 12px;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.search-wrap {
+  position: relative;
+  flex: 1 1 210px;
+  max-width: 350px;
+}
+.search-wrap .ph {
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  color: var(--muted);
+}
+.search {
+  padding-left: 39px;
+}
+.filters select {
+  max-width: 225px;
+}
+.filters button {
+  min-height: 45px;
+}
+.pagination {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 19px;
+  font-size: 12px;
+}
+.page-buttons button {
+  min-height: 35px;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.page-buttons .ph {
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 17px;
+  }
+  .listing {
+    padding: 15px;
+  }
+  .search-wrap,
+  .filters select {
+    max-width: none;
+  }
+  .pagination {
+    flex-wrap: wrap;
+  }
+}
+
+.editor,
+ebd-record-details {
+  scroll-margin-top: 18px;
+}

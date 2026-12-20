@@ -1,0 +1,69 @@
+<section class="decision">
+  <div>
+    <h3>Verification decision</h3>
+    <p class="muted">Approve this owner or return the application with a rejection reason.</p>
+  </div>
+  @if (!selected()) {
+    <div class="actions">
+      <button
+        type="button"
+        class="secondary reject"
+        [disabled]="disabled() || busy()"
+        (click)="choose('reject')"
+      >
+        <i class="ph ph-x-circle" aria-hidden="true"></i> Reject application
+      </button>
+      <button
+        type="button"
+        class="approve"
+        [disabled]="disabled() || busy()"
+        (click)="choose('verify')"
+      >
+        <i class="ph ph-check-circle" aria-hidden="true"></i> Approve owner
+      </button>
+    </div>
+  } @else {
+    <div class="confirm-box">
+      @if (selected() === 'verify') {
+        <strong>Confirm owner approval</strong>
+        <p>
+          Confirm that you have reviewed the application. The owner will become Verified and active
+          pending documents will be marked verified.
+        </p>
+      } @else {
+        <strong>Confirm rejection</strong>
+        <label>
+          Rejection reason
+          <textarea
+            [(ngModel)]="reason"
+            [disabled]="busy()"
+            maxlength="1000"
+            placeholder="Explain what needs to be corrected."
+            required
+          ></textarea>
+        </label>
+        <small class="muted">{{ reason().length }}/1000 characters</small>
+      }
+      <div class="actions">
+        <button type="button" class="secondary" [disabled]="busy()" (click)="cancel()">
+          Cancel
+        </button>
+        <button
+          type="button"
+          [class.danger]="selected() === 'reject'"
+          [class.approve]="selected() === 'verify'"
+          [disabled]="!canConfirm()"
+          (click)="confirm()"
+        >
+          {{
+            busy()
+              ? 'Submitting…'
+              : selected() === 'verify'
+                ? 'Confirm approval'
+                : 'Confirm rejection'
+          }}
+        </button>
+      </div>
+    </div>
+  }
+</section>

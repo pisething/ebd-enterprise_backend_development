@@ -1,0 +1,65 @@
+<div class="layout">
+  <aside [class.menu-open]="menuOpen()">
+    <div class="brand">
+      <span class="mark"><i class="ph ph-buildings" aria-hidden="true"></i></span>
+      <div>
+        <strong>Venue</strong>
+        <small>{{ title() }}</small>
+      </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="workspace-navigation"
+        (click)="toggleMenu()"
+      >
+        <i [class]="menuOpen() ? 'ph ph-x' : 'ph ph-list'" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div id="workspace-navigation" class="sidebar-main">
+      <nav aria-label="Workspace">
+        <p class="nav-label">Workspace</p>
+        @for (tab of tabs(); track tab) {
+          <button
+            [class.active]="tab === active()"
+            [attr.aria-current]="tab === active() ? 'page' : null"
+            (click)="selectTab(tab)"
+          >
+            <i [class]="icon(tab)" aria-hidden="true"></i>
+            <span>{{ tab }}</span>
+            @if (tab === active()) {
+              <i class="ph ph-caret-right nav-arrow" aria-hidden="true"></i>
+            }
+          </button>
+        }
+      </nav>
+      <div class="bottom">
+        <div class="account">
+          <span class="avatar">{{ initials() }}</span>
+          <div class="account-name">
+            <strong>{{ user().firstName }} {{ user().lastName }}</strong>
+            <small>{{ roleLabel() }}</small>
+          </div>
+        </div>
+        <button class="sign-out" (click)="logout.emit()">
+          <i class="ph ph-sign-out" aria-hidden="true"></i> Sign out
+        </button>
+      </div>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <div class="breadcrumb">
+        <span>{{ title() }}</span
+        ><i class="ph ph-caret-right" aria-hidden="true"></i>
+        <strong>{{ active() }}</strong>
+      </div>
+      <div class="header-account" [attr.title]="user().firstName + ' ' + user().lastName">
+        <span class="role">{{ roleLabel() }}</span>
+        <span class="avatar">{{ initials() }}</span>
+      </div>
+    </header>
+    <div class="content"><ng-content /></div>
+  </main>
+</div>

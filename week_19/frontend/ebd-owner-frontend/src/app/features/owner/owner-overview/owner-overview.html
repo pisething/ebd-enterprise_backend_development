@@ -1,0 +1,67 @@
+<section class="welcome">
+  <div class="welcome-copy">
+    <h1>Welcome, {{ owner()['displayName'] }}</h1>
+    <p>Manage your business profile, verification and property locations in one place.</p>
+    <button
+      class="welcome-action"
+      (click)="verified() ? propertiesRequested.emit() : profileRequested.emit()"
+    >
+      {{ verified() ? 'Manage properties' : 'Complete owner profile' }}
+      <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+<div class="section-heading">
+  <h2>Business overview</h2>
+  <button class="secondary" [disabled]="busy()" (click)="refreshRequested.emit()">
+    <i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Refresh status
+  </button>
+</div>
+<div class="overview-grid">
+  <section class="panel verification">
+    <div class="card-top">
+      <span class="tile-icon"><i class="ph ph-shield-check" aria-hidden="true"></i></span
+      ><ebd-status [value]="owner()['verificationStatus']" />
+    </div>
+    <h2>Owner verification</h2>
+    <p class="muted">{{ verificationMessage() }}</p>
+    @if (owner()['rejectionReason']) {
+      <p class="error" role="alert">{{ owner()['rejectionReason'] }}</p>
+    }
+    <button class="ghost card-link" (click)="profileRequested.emit()">
+      View owner profile <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </button>
+  </section>
+  <section class="panel business">
+    <div class="card-top">
+      <span class="tile-icon"><i class="ph ph-storefront" aria-hidden="true"></i></span
+      ><ebd-status [value]="owner()['active']" />
+    </div>
+    <h2>{{ owner()['businessName'] || owner()['displayName'] }}</h2>
+    <dl>
+      <div>
+        <dt>Owner type</dt>
+        <dd>{{ owner()['ownerType'] || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ owner()['email'] || '—' }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>
+<div class="section-heading"><h2>Manage your business</h2></div>
+<div class="quick-grid">
+  <button class="panel quick-link" (click)="documentsRequested.emit()">
+    <span class="tile-icon"><i class="ph ph-files" aria-hidden="true"></i></span
+    ><span class="quick-copy"
+      ><strong>Supporting documents</strong><small>Manage verification documents</small></span
+    ><i class="ph ph-arrow-right" aria-hidden="true"></i>
+  </button>
+  <button class="panel quick-link" (click)="propertiesRequested.emit()">
+    <span class="tile-icon"><i class="ph ph-buildings" aria-hidden="true"></i></span
+    ><span class="quick-copy"
+      ><strong>My properties</strong><small>View restaurant and KTV locations</small></span
+    ><i class="ph ph-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>

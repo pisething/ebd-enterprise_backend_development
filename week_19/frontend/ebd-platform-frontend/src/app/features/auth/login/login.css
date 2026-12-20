@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+.login-heading {
+  margin-bottom: 28px;
+}
+.login-heading .tile-icon {
+  margin-bottom: 20px;
+}
+.login-heading h1 {
+  font-size: clamp(29px, 3vw, 37px);
+  letter-spacing: -0.045em;
+}
+.login-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 350px;
+  margin-top: 9px;
+}
+.login-form {
+  --form-columns: 1;
+  --form-button-width: 100%;
+  --form-button-height: 48px;
+}
+.create-account {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.create-account p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 11px;
+}
+.create-account button {
+  width: 100%;
+  min-height: 46px;
+  justify-content: space-between;
+}

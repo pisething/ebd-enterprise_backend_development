@@ -1,0 +1,129 @@
+<section class="panel review-panel">
+  <div class="panel-heading">
+    <div class="identity">
+      <span class="identity-icon"
+        ><i class="ph ph-identification-card" aria-hidden="true"></i
+      ></span>
+      <div>
+        <p class="muted eyebrow">Owner application</p>
+        <h2>{{ text(owner()['displayName']) }}</h2>
+        <div class="badges">
+          <ebd-status [value]="owner()['verificationStatus']" />
+          <ebd-status [value]="owner()['active']" />
+        </div>
+      </div>
+    </div>
+    <button
+      class="secondary icon-button"
+      aria-label="Close owner review"
+      [disabled]="submitting()"
+      (click)="closed.emit()"
+    >
+      <i class="ph ph-x" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <section class="review-section">
+    <h3>Business profile</h3>
+    <dl class="profile-grid">
+      @for (field of profileFields; track field) {
+        <div>
+          <dt>{{ label(field) }}</dt>
+          <dd>{{ text(owner()[field]) }}</dd>
+        </div>
+      }
+    </dl>
+    @if (owner()['rejectionReason']) {
+      <p class="error">
+        <i class="ph ph-warning-circle" aria-hidden="true"></i
+        >{{ text(owner()['rejectionReason']) }}
+      </p>
+    }
+  </section>
+
+  @if (loading()) {
+    <p class="muted" role="status">Loading supporting documents and verification history…</p>
+  } @else if (loadError()) {
+    <p class="error" role="alert">{{ loadError() }}</p>
+    <button class="secondary" (click)="loadEvidence()">Retry loading review details</button>
+  } @else {
+    <section class="review-section">
+      <div class="section-title">
+        <h3>Supporting documents</h3>
+        <span class="count">{{ documents().length }}</span>
+      </div>
+      @for (document of documents(); track document.id) {
+        <article class="document">
+          <span class="tile-icon"><i class="ph ph-file-text" aria-hidden="true"></i></span>
+          <div class="document-copy">
+            <strong>{{ document.documentTypeCode.replaceAll('_', ' ') }}</strong>
+            <small>Document number: {{ text(document.documentNumber) }}</small>
+            <small>Media reference: {{ text(document.mediaId) }}</small>
+            @if (document.rejectionReason) {
+              <small>{{ document.rejectionReason }}</small>
+            }
+          </div>
+          <div class="badges">
+            <ebd-status [value]="document.status" /><ebd-status [value]="document.active" />
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-evidence">
+          <i class="ph ph-folder-open" aria-hidden="true"></i> No document references have been
+          submitted.
+        </p>
+      }
+      @if (documents().length) {
+        <p class="hint">
+          Only document metadata is available. Review the actual files through your authorized
+          document process before approving.
+        </p>
+      }
+    </section>
+    <section class="review-section">
+      <h3>Verification history</h3>
+      @for (entry of history(); track entry.id) {
+        <article class="history">
+          <span class="history-dot"
+            ><i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i
+          ></span>
+          <div>
+            <div class="transition">
+              <ebd-status [value]="entry.oldStatus" /><i
+                class="ph ph-arrow-right"
+                aria-hidden="true"
+              ></i
+              ><ebd-status [value]="entry.newStatus" />
+            </div>
+            <small class="muted"
+              >{{ entry.reviewedAt | date: 'medium' }} · Reviewer: {{ entry.reviewedBy }}</small
+            >
+            @if (entry.reason) {
+              <p>{{ entry.reason }}</p>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-evidence">
+          <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i> No review history yet.
+        </p>
+      }
+    </section>
+  }
+
+  @if (decisionError()) {
+    <p class="error" role="alert">{{ decisionError() }}</p>
+  }
+  @if (pending()) {
+    <ebd-owner-review-decision
+      [busy]="submitting()"
+      [disabled]="loading() || !!loadError()"
+      (decided)="decide($event)"
+    />
+  } @else {
+    <p class="read-only">
+      <i class="ph ph-info" aria-hidden="true"></i> Only applications in Pending Review can be
+      approved or rejected.
+    </p>
+  }
+</section>

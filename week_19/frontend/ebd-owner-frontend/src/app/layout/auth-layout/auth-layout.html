@@ -1,0 +1,17 @@
+<main class="auth-layout" [class.wide]="wide()">
+  <aside class="auth-story">
+    <div class="auth-brand">
+      <span class="mark"><i class="ph ph-buildings" aria-hidden="true"></i></span>
+      <div><strong>Venue</strong><small>Restaurant &amp; KTV</small></div>
+    </div>
+    <div class="story-copy">
+      <h2>{{ heading() }}</h2>
+      <p>{{ description() }}</p>
+    </div>
+    <div class="story-footer">Piseth Java School <span>Enterprise Backend Development</span></div>
+  </aside>
+  <section class="auth-content">
+    <div class="auth-card"><ng-content /></div>
+    <footer><i class="ph ph-lock-key" aria-hidden="true"></i> Secure account access</footer>
+  </section>
+</main>

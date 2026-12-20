@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:8888}
+  shutdown: graceful
+spring:
+  application:
+    name: config-server
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  security:
+    user:
+      name: ${CONFIG_SERVER_USERNAME}
+      password: ${CONFIG_SERVER_PASSWORD}
+      roles: CONFIG_CLIENT
+  cloud:
+    config:
+      server:
+        accept-empty: false
+        git:
+          uri: ${CONFIG_GIT_URI}
+          username: ${CONFIG_GIT_USERNAME}
+          password: ${CONFIG_GIT_TOKEN}
+          default-label: main
+          try-master-branch: false
+          clone-on-start: true
+          force-pull: true
+          delete-untracked-branches: true
+          timeout: 10
+          refresh-rate: 30
+          basedir: ${CONFIG_GIT_BASEDIR:./config-cache}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true

@@ -1,0 +1,48 @@
+<div class="page-heading">
+  <h1>Platform overview</h1>
+  <p class="muted">Review business registrations, properties and platform access.</p>
+</div>
+<section class="hero">
+  <div class="hero-content">
+    <h2>Business operations</h2>
+    <p>
+      Manage the review of Restaurant &amp; KTV businesses, with separate owner verification and
+      property approval workflows.
+    </p>
+    <button (click)="navigate.emit('Owner review')">
+      Open owner review <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+<p class="notice">
+  <i class="ph ph-info" aria-hidden="true"></i>Owner verification is available to authorized
+  reviewers. Property approval remains read-only.
+</p>
+<div class="section-heading"><h2>Review workspaces</h2></div>
+<div class="review-grid">
+  @for (item of reviews; track item.tab) {
+    <button class="panel workspace-card" (click)="navigate.emit(item.tab)">
+      <span class="tile-icon"><i [class]="'ph ' + item.icon" aria-hidden="true"></i></span>
+      <span class="card-copy"
+        ><strong>{{ item.title }}</strong
+        ><small>{{ item.description }}</small></span
+      >
+      <span class="card-action"
+        >Open workspace <i class="ph ph-arrow-right" aria-hidden="true"></i
+      ></span>
+    </button>
+  }
+</div>
+<div class="section-heading"><h2>Access control</h2></div>
+<div class="access-grid">
+  @for (item of access; track item.tab) {
+    <button class="panel access-card" (click)="navigate.emit(item.tab)">
+      <span class="tile-icon"><i [class]="'ph ' + item.icon" aria-hidden="true"></i></span>
+      <span class="card-copy"
+        ><strong>{{ item.title }}</strong
+        ><small>{{ item.description }}</small></span
+      >
+      <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+    </button>
+  }
+</div>

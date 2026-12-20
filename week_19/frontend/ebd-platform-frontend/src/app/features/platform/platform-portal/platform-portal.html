@@ -1,0 +1,29 @@
+<ebd-shell
+  title="Platform console"
+  [user]="user()"
+  [tabs]="tabs"
+  [active]="tab()"
+  (navigate)="tab.set($event)"
+  (logout)="logout.emit()"
+>
+  @switch (tab()) {
+    @case ('Overview') {
+      <ebd-platform-overview (navigate)="tab.set($event)" />
+    }
+    @case ('Owner review') {
+      <ebd-owner-review-page />
+    }
+    @case ('Property review') {
+      <ebd-workspace [resource]="properties" />
+    }
+    @case ('Users') {
+      <ebd-workspace [resource]="users" />
+    }
+    @case ('Roles') {
+      <ebd-workspace [resource]="roles" />
+    }
+    @case ('Permissions') {
+      <ebd-workspace [resource]="permissions" />
+    }
+  }
+</ebd-shell>

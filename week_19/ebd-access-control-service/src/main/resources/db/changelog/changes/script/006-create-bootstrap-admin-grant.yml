@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-create-bootstrap-admin-grant
+      author: pisethjavaschool
+      changes:
+        - createTable:
+            tableName: bootstrap_admin_grant
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: bootstrap_key
+                  type: varchar(40)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: bootstrap_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: platform_user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: ALTER TABLE bootstrap_admin_grant ADD CONSTRAINT ck_bootstrap_admin_grant_key CHECK (bootstrap_key = 'SYSTEM_ADMIN')
+        - sql:
+            sql: CREATE UNIQUE INDEX uk_user_role_global_scope ON user_role (user_id, role_id, scope_type) WHERE scope_id IS NULL

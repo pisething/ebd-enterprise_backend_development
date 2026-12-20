@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+.decision {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--surface-subtle);
+}
+h3 {
+  margin: 0 0 6px;
+}
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+.actions {
+  justify-content: flex-end;
+}
+.approve {
+  background: #226747;
+}
+.approve:hover:not(:disabled) {
+  background: #184c34;
+}
+.reject {
+  color: var(--danger-text);
+}
+.confirm-box {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.confirm-box strong {
+  display: block;
+  margin-bottom: 10px;
+}
+.confirm-box p {
+  font-size: 13px;
+}
+.confirm-box small {
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+}
+@media (max-width: 600px) {
+  .actions {
+    justify-content: stretch;
+  }
+  .actions button {
+    flex: 1;
+  }
+}

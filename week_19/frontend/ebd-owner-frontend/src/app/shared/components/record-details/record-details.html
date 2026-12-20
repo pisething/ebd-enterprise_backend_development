@@ -1,0 +1,52 @@
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Record details</h2>
+      <p>Information returned by the platform.</p>
+    </div>
+    <button
+      class="secondary icon-button"
+      aria-label="Close record details"
+      [disabled]="busy()"
+      (click)="closed.emit()"
+    >
+      <i class="ph ph-x" aria-hidden="true"></i>
+    </button>
+  </div>
+  <dl>
+    @for (entry of entries(); track entry[0]) {
+      <div class="detail">
+        <dt>{{ label(entry[0]) }}</dt>
+        <dd>
+          @if (isStatus(entry[0]) && entry[1] != null) {
+            <ebd-status [value]="entry[1]" />
+          } @else {
+            {{ text(entry[1]) }}
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+  @if (needsReason()) {
+    <label class="reason"
+      >Rejection reason<textarea [(ngModel)]="reason" maxlength="1000"></textarea>
+    </label>
+  }
+  <div class="actions">
+    @if (resource().fields && !resource().readOnly) {
+      <button [disabled]="busy()" (click)="edited.emit()">
+        <i class="ph ph-pencil-simple" aria-hidden="true"></i> Edit
+      </button>
+    }
+    @for (action of actions(); track action.label) {
+      <button
+        [class.danger]="action.method === 'DELETE' || action.reason"
+        [disabled]="busy()"
+        (click)="actionRequested.emit({ action, reason: reason() })"
+      >
+        {{ action.label }}
+      </button>
+    }
+    <button class="secondary" [disabled]="busy()" (click)="closed.emit()">Close</button>
+  </div>
+</section>

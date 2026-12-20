@@ -1,0 +1,51 @@
+<div class="table-wrap" [attr.aria-busy]="busy()">
+  <table>
+    <thead>
+      <tr>
+        @for (column of columns(); track column) {
+          <th scope="col">{{ label(column) }}</th>
+        }
+        <th scope="col" class="action-column">Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr>
+          @for (column of columns(); track column; let first = $first) {
+            <td [class.primary-cell]="first" [attr.data-label]="label(column)">
+              <span class="cell-value">
+                @if (isStatus(column) && row[column] != null) {
+                  <ebd-status [value]="row[column]" />
+                } @else {
+                  {{ text(row[column]) }}
+                }
+              </span>
+            </td>
+          }
+          <td class="action-column">
+            <button class="ghost view-button" [disabled]="busy()" (click)="viewed.emit(row)">
+              {{ viewLabel() }} <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columns().length + 1" class="empty-cell">
+            <div class="empty">
+              <span class="tile-icon"
+                ><i
+                  [class]="busy() ? 'ph ph-hourglass' : 'ph ph-folder-open'"
+                  aria-hidden="true"
+                ></i
+              ></span>
+              <strong>{{ busy() ? 'Loading records…' : 'No records found' }}</strong>
+              @if (!busy()) {
+                <p>Try refreshing the list or adjusting your search.</p>
+              }
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

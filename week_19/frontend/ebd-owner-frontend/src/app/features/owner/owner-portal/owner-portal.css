@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+.panel .tile-icon {
+  margin-bottom: 17px;
+}
+.retry {
+  margin-top: 18px;
+}

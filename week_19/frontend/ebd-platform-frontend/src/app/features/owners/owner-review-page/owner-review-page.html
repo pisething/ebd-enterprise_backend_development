@@ -1,0 +1,8 @@
+<ebd-workspace #workspace [resource]="resource" [detailTemplate]="detail" />
+<ng-template #detail let-owner>
+  <ebd-owner-review-detail
+    [owner]="owner"
+    (closed)="workspace.closeDetail()"
+    (decided)="workspace.refreshAfterDecision($event)"
+  />
+</ng-template>

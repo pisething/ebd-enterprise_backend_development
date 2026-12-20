@@ -1,0 +1,19 @@
+<ebd-auth-layout
+  [wide]="true"
+  heading="Build a business worth visiting."
+  description="Create an owner account and start your journey toward verification."
+>
+  <button class="ghost back-link" [disabled]="busy()" (click)="cancelled.emit()">
+    <i class="ph ph-arrow-left" aria-hidden="true"></i> Back to sign in
+  </button>
+  <header class="registration-heading">
+    <h1>Create owner account</h1>
+    <p>Register your restaurant or KTV business.</p>
+  </header>
+  @if (error()) {
+    <p class="error" role="alert">
+      <i class="ph ph-warning-circle" aria-hidden="true"></i>{{ error() }}
+    </p>
+  }
+  <ebd-form [fields]="fields" [busy]="busy()" caption="Register" (saved)="register($event)" />
+</ebd-auth-layout>

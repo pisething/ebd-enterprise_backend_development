@@ -1,0 +1,96 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:7072}
+    consumer:
+      group-id: user-service-registration
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5436}/${DB_NAME:platform_user}
+    username: ${DB_USERNAME:restaurant-ktv-platform}
+    password: ${DB_PASSWORD}
+  liquibase:
+    enabled: true
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5436}/${DB_NAME:platform_user}
+    user: ${DB_USERNAME:restaurant-ktv-platform}
+    password: ${DB_PASSWORD}
+    change-log: classpath:db/changelog/db.changelog-master.yml
+  security:
+    oauth2:
+      client:
+        registration:
+          user-service-provisioning:
+            provider: provisioning-keycloak
+            client-id: ${PROVISIONING_CLIENT_ID:user-service-provisioning}
+            client-secret: ${PROVISIONING_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+        provider:
+          provisioning-keycloak:
+            token-uri: ${PROVISIONING_TOKEN_URI}
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:9292/realms/restaurant-ktv-platform}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:9292/realms/restaurant-ktv-platform/protocol/openid-connect/certs}
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8600}
+      discovery:
+        enabled: true
+        register: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+server:
+  port: ${SERVER_PORT:8089}
+keycloak:
+  base-url: ${KEYCLOAK_BASE_URL:http://localhost:9292}
+  realm: ${KEYCLOAK_REALM:restaurant-ktv-platform}
+  admin:
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:user-service}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
+  login:
+    client-id: ${KEYCLOAK_LOGIN_CLIENT_ID:user-login}
+    client-secret: ${KEYCLOAK_LOGIN_CLIENT_SECRET}
+platform:
+  kafka:
+    registration-topics:
+      enabled: true
+  outbox:
+    relay:
+      enabled: true
+      poll-interval-ms: 1000
+  clients:
+    access-control:
+      base-url: ${ACCESS_CONTROL_SERVICE_URL:http://access-control-service}
+      root-path: /api/v1/access-control
+    property-owner:
+      base-url: ${PROPERTY_OWNER_SERVICE_URL:http://property-owner-service}
+      root-path: /api/v1/property-owners
+logging:
+  level:
+    com.pisethjavaschool.userservice: INFO
+platform.clients.property-owner.provisioning.enabled: true
+platform.clients.access-control.provisioning.enabled: true
+# One-time operator controlled provisioning. Disable after completion.
+bootstrap:
+  admin:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:false}
+    first-name: ${BOOTSTRAP_ADMIN_FIRST_NAME:}
+    last-name: ${BOOTSTRAP_ADMIN_LAST_NAME:}
+    country-code: ${BOOTSTRAP_ADMIN_COUNTRY_CODE:}
+    phone-number: ${BOOTSTRAP_ADMIN_PHONE_NUMBER:}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}

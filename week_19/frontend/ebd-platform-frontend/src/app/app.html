@@ -1,0 +1,5 @@
+@if (session.current(); as login) {
+  <ebd-platform-portal [user]="login.user" (logout)="session.clear()" />
+} @else {
+  <ebd-login />
+}
